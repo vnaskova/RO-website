@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Digital Accounting Summit Romania 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────
+   TOKENS — TaxDome UI Kit (colors_and_type.css)
+───────────────────────────────────────── */
+:root {
+  --white: #ffffff;
+  --slate-950: #0F1A2A;
+  --slate-800: #202020;
+  --slate-700: #404C5E;
+  --slate-600: #4A5568;
+  --slate-500: #67768B;
+  --slate-400: #697991;
+  --slate-300: #B0BAC9;
+  --slate-200: #E2E8F0;
+  --slate-150: #E9EDF2;
+  --slate-100: #F1F5F9;
+  --slate-75:  #F1F4F9;
+  --slate-50:  #F8FAFC;
+  --blue-700:  #1A3DBF;
+  --blue-600:  #2851F5;
+  --blue-500:  #EDF1FC;
+  --blue-100:  #F2F9FF;
+  --green-600: #24C875;
+  --green-25:  #EAFCEE;
+  --red-600:   #FF5759;
+
+  --fg-1: var(--slate-800);
+  --fg-2: var(--slate-500);
+  --fg-3: var(--slate-400);
+  --fg-link: var(--blue-600);
+  --fg-link-strong: var(--blue-700);
+  --bg-canvas: var(--slate-50);
+  --bg-surface: var(--white);
+  --bg-inverse: var(--slate-950);
+  --border-subtle: var(--slate-200);
+  --border-default: #cbd5e1;
+  --accent: var(--blue-600);
+  --accent-strong: var(--blue-700);
+  --accent-soft: var(--blue-100);
+
+  --shadow-xs: 0 1px 2px rgba(71,85,105,.08);
+  --shadow-sm: 0 2px 4px rgba(71,85,105,.10);
+  --shadow-md: 0 4px 12px rgba(71,85,105,.14);
+  --shadow-lg: 0 12px 32px rgba(71,85,105,.20);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-14: 56px; --space-16: 64px;
+
+  --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  --text-xs: 11px; --text-sm: 12px; --text-base: 14px; --text-md: 16px;
+  --text-lg: 18px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px;
+  --text-4xl: 40px;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--fg-1);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--fg-link); text-decoration: none; }
+
+/* ─── LAYOUT ─── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-8); }
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.announce-bar {
+  background: var(--slate-950);
+  color: rgba(255,255,255,.75);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-align: center;
+  padding: 8px var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.announce-bar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-600); flex-shrink: 0; }
+.announce-bar a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ─── HEADER ─── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 56px;
+}
+.header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.header-logo { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
+.header-logo svg { height: 24px; width: auto; }
+.header-logo .divider { width: 1px; height: 18px; background: var(--border-subtle); }
+.header-logo .event-name { font-size: var(--text-sm); font-weight: 600; color: var(--fg-1); white-space: nowrap; }
+
+.header-nav { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.header-nav a {
+  font-size: var(--text-sm); font-weight: 500; color: var(--fg-2);
+  padding: 6px var(--space-3); border-radius: var(--radius-md);
+  transition: color .15s, background .15s;
+  white-space: nowrap;
+}
+.header-nav a:hover { color: var(--fg-1); background: var(--slate-100); }
+
+.header-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: var(--space-4); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600;
+  padding: 7px var(--space-4); border-radius: var(--radius-md);
+  border: 1.5px solid transparent; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+  text-decoration: none; line-height: 1;
+}
+.btn-ghost {
+  background: transparent; color: var(--fg-1);
+  border-color: var(--border-default);
+}
+.btn-ghost:hover { background: var(--slate-100); border-color: var(--slate-300); }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 1px 3px rgba(40,81,245,.25);
+}
+.btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn-lg { font-size: var(--text-md); padding: 10px var(--space-6); border-radius: var(--radius-md); }
+.btn-xl { font-size: var(--text-md); padding: 12px 28px; border-radius: var(--radius-md); }
+
+/* ─── PILL / BADGE ─── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: .04em;
+  text-transform: uppercase; padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+.badge-blue { background: var(--accent-soft); color: var(--accent-strong); }
+.badge-green { background: var(--green-25); color: #1E9B5B; }
+.badge-dark { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); }
+
+/* ─── EYEBROW ─── */
+.eyebrow {
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fg-link);
+  display: flex; align-items: center; gap: 0;
+}
+.eyebrow-dark { color: var(--blue-500); }
+.eyebrow::before { display: none; }
+
+/* ─── SECTION SPACING ─── */
+.section { padding: var(--space-16) 0; }
+.section-sm { padding: var(--space-12) 0; }
+.section-dark { background: var(--bg-inverse); }
+.section-alt { background: var(--bg-surface); }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--bg-inverse);
+  padding: var(--space-16) 0 var(--space-14);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(40,81,245,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(25,118,211,.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: var(--space-16);
+  align-items: center;
+  position: relative;
+}
+.hero-meta {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.hero h1 {
+  font-size: var(--text-4xl); line-height: 48px; font-weight: 700;
+  letter-spacing: -.02em; color: #fff;
+  margin-bottom: var(--space-4);
+  max-width: 560px;
+}
+.hero-sub {
+  font-size: var(--text-md); line-height: 26px;
+  color: var(--slate-300);
+  margin-bottom: var(--space-8);
+  max-width: 520px;
+}
+.hero-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-8); }
+.hero-location {
+  display: flex; align-items: center; gap: 6px;
+  font-size: var(--text-sm); color: var(--slate-400);
+}
+.hero-location i { font-size: 14px; }
+
+/* Hero card */
+.hero-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  backdrop-filter: blur(8px);
+}
+.hero-card-label {
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--blue-500);
+  margin-bottom: var(--space-4);
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-card-label::before { display: none; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.stat-item {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+.stat-value { font-size: var(--text-3xl); font-weight: 700; color: #fff; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: var(--text-xs); color: var(--slate-400); font-weight: 500; }
+.hero-card-divider { height: 1px; background: rgba(255,255,255,.08); margin: var(--space-5) 0; }
+.hero-card-date {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-sm); color: var(--slate-300); font-weight: 500;
+}
+.hero-card-date i { font-size: 16px; color: var(--blue-500); }
+
+/* ─── PARTNERS TICKER ─── */
+.ticker-section {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-4) 0;
+  overflow: hidden;
+}
+.ticker-label {
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fg-3);
+  white-space: nowrap; padding: 0 var(--space-6);
+}
+.ticker-track {
+  display: flex; align-items: center; gap: var(--space-8);
+  animation: ticker 30s linear infinite;
+  width: max-content;
+}
+.ticker-wrap { overflow: hidden; display: flex; align-items: center; gap: var(--space-6); }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-item {
+  font-size: var(--text-sm); font-weight: 600; color: var(--fg-3);
+  white-space: nowrap; padding: 0 var(--space-4);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.ticker-item::before { content: '·'; color: var(--border-default); }
+
+/* ─── AGENDA ─── */
+.section-header { margin-bottom: var(--space-10); }
+.section-header h2 {
+  font-size: var(--text-3xl); font-weight: 700; letter-spacing: -.015em;
+  color: var(--fg-1); margin-top: var(--space-3); margin-bottom: var(--space-3);
+}
+.section-header p { font-size: var(--text-md); color: var(--fg-2); line-height: 26px; max-width: 560px; }
+
+.tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.track-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow .18s, transform .18s, border-color .18s;
+  cursor: default;
+}
+.track-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--slate-200);
+}
+.track-img {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover;
+  background: var(--slate-100);
+}
+.track-body { padding: var(--space-5); }
+.track-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-3); }
+.tag {
+  font-size: var(--text-xs); font-weight: 600; padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft); color: var(--accent-strong);
+  letter-spacing: .02em;
+}
+.track-title {
+  font-size: var(--text-md); font-weight: 700; color: var(--fg-1);
+  line-height: 22px; margin-bottom: var(--space-2);
+}
+.track-desc { font-size: var(--text-sm); color: var(--fg-2); line-height: 18px; }
+
+/* ─── STATEMENT SECTION ─── */
+.statement-section {
+  background: var(--bg-inverse);
+  padding: var(--space-16) 0;
+  position: relative; overflow: hidden;
+}
+.statement-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(40,81,245,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.statement-grid { display: grid; grid-template-columns: 1fr 460px; gap: var(--space-16); align-items: center; position: relative; }
+.statement-text .eyebrow { margin-bottom: var(--space-4); }
+.statement-text blockquote {
+  font-size: 28px; line-height: 38px; font-weight: 700;
+  color: #fff; letter-spacing: -.02em; margin-bottom: var(--space-6);
+}
+.statement-text blockquote em { color: var(--blue-500); font-style: normal; }
+.statement-text p { font-size: var(--text-md); color: var(--slate-300); line-height: 26px; }
+.statement-visual {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+}
+.impact-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.impact-card .v { font-size: var(--text-3xl); font-weight: 700; color: #fff; line-height: 1; }
+.impact-card .l { font-size: var(--text-xs); color: var(--slate-400); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.impact-card.accent { background: rgba(40,81,245,.18); border-color: rgba(40,81,245,.3); }
+.impact-card.accent .v { color: #EDF1FC; }
+
+/* ─── SESSIONS CAROUSEL ─── */
+.sessions-scroll {
+  display: flex; gap: var(--space-4);
+  overflow-x: auto; padding-bottom: var(--space-2);
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.sessions-scroll::-webkit-scrollbar { display: none; }
+.session-card {
+  flex-shrink: 0; width: 280px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: box-shadow .18s, transform .18s;
+}
+.session-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.session-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--slate-100); }
+.session-body { padding: var(--space-4) var(--space-5) var(--space-5); }
+.session-title { font-size: var(--text-base); font-weight: 700; color: var(--fg-1); line-height: 20px; margin-bottom: 6px; }
+.session-desc { font-size: var(--text-sm); color: var(--fg-2); line-height: 18px; }
+
+/* ─── WHY ATTEND ─── */
+.reasons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.reason-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex; gap: var(--space-4); align-items: flex-start;
+  transition: box-shadow .18s;
+}
+.reason-card:hover { box-shadow: var(--shadow-sm); }
+.reason-num {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: var(--accent-soft); color: var(--accent-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-md); font-weight: 700;
+  flex-shrink: 0;
+}
+.reason-title { font-size: var(--text-md); font-weight: 700; color: var(--fg-1); margin-bottom: 4px; }
+.reason-desc { font-size: var(--text-sm); color: var(--fg-2); line-height: 18px; }
+
+/* ─── AUDIENCE ─── */
+.audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.audience-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  text-align: center;
+  transition: box-shadow .18s, border-color .18s;
+}
+.audience-card:hover { box-shadow: var(--shadow-sm); border-color: #2851F5; }
+.audience-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-md);
+  background: var(--accent-soft); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin: 0 auto var(--space-3);
+}
+.audience-title { font-size: var(--text-base); font-weight: 700; color: var(--fg-1); margin-bottom: 4px; }
+.audience-desc { font-size: var(--text-xs); color: var(--fg-2); line-height: 16px; }
+
+/* ─── SPEAKERS (PLACEHOLDER) ─── */
+.speakers-banner {
+  background: var(--slate-100);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+}
+.speakers-banner h3 { font-size: var(--text-2xl); font-weight: 700; color: var(--fg-1); margin-bottom: var(--space-3); }
+.speakers-banner p { font-size: var(--text-md); color: var(--fg-2); }
+
+/* ─── TICKETS ─── */
+.tickets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); align-items: start; }
+.ticket-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  transition: box-shadow .18s;
+}
+.ticket-card:hover { box-shadow: var(--shadow-md); }
+.ticket-card.featured {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(40,81,245,.25);
+}
+.ticket-badge { margin-bottom: var(--space-4); }
+.ticket-name { font-size: var(--text-xl); font-weight: 700; color: var(--fg-1); margin-bottom: var(--space-2); }
+.ticket-price { font-size: var(--text-3xl); font-weight: 700; color: var(--fg-1); margin-bottom: var(--space-1); }
+.ticket-price span { font-size: var(--text-md); font-weight: 400; color: var(--fg-2); }
+.ticket-card.featured .ticket-name,
+.ticket-card.featured .ticket-price { color: #fff; }
+.ticket-card.featured .ticket-price span { color: rgba(255,255,255,.65); }
+.ticket-divider { height: 1px; background: var(--border-subtle); margin: var(--space-5) 0; }
+.ticket-card.featured .ticket-divider { background: rgba(255,255,255,.2); }
+.ticket-features { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }
+.ticket-feature { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-sm); color: var(--fg-2); }
+.ticket-feature .check { color: var(--green-600); font-size: 13px; margin-top: 1px; flex-shrink: 0; font-weight: 700; }
+.ticket-card.featured .ticket-feature { color: rgba(255,255,255,.8); }
+.ticket-card.featured .ticket-feature i { color: rgba(255,255,255,.6); }
+.ticket-card.featured .btn-primary { background: #fff; color: var(--accent); border-color: #fff; }
+.ticket-card.featured .btn-primary:hover { background: var(--slate-100); }
+
+/* ─── FAQ ─── */
+.faq-list { display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-surface); }
+.faq-item { border-bottom: 1px solid var(--border-subtle); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; color: var(--fg-1);
+  transition: background .15s;
+}
+.faq-q:hover { background: var(--bg-canvas); }
+.faq-q i { color: var(--fg-3); font-size: 18px; transition: transform .2s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(45deg); }
+.faq-a { display: none; padding: 0 var(--space-6) var(--space-5); font-size: var(--text-base); color: var(--fg-2); line-height: 22px; }
+.faq-item.open .faq-a { display: block; }
+
+/* ─── PARTNER CTA ─── */
+.partner-cta {
+  background: var(--bg-inverse); border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-12);
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: center;
+  position: relative; overflow: hidden;
+}
+.partner-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 100% at 100% 50%, rgba(40,81,245,.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.partner-cta h3 { font-size: var(--text-2xl); font-weight: 700; color: #fff; margin-bottom: var(--space-2); }
+.partner-cta p { font-size: var(--text-md); color: var(--slate-300); }
+.partner-cta .btn-primary { position: relative; white-space: nowrap; }
+
+/* ─── SPONSORS ─── */
+.sponsors-grid { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; align-items: center; }
+.sponsor-item {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6);
+  display: flex; align-items: center; justify-content: center;
+  min-width: 140px; height: 56px;
+  transition: box-shadow .15s, border-color .15s;
+}
+.sponsor-item:hover { box-shadow: var(--shadow-sm); border-color: var(--slate-300); }
+.sponsor-item span { font-size: var(--text-sm); font-weight: 700; color: var(--fg-2); letter-spacing: -.01em; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--slate-950);
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: var(--space-12) 0 var(--space-8);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-10); }
+.footer-brand p { font-size: var(--text-sm); color: var(--slate-500); line-height: 22px; margin-top: var(--space-3); max-width: 280px; }
+.footer-col h4 { font-size: var(--text-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--slate-400); margin-bottom: var(--space-4); }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-col a { font-size: var(--text-sm); color: var(--slate-500); transition: color .15s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding-top: var(--space-6);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: var(--text-xs); color: var(--slate-500);
+}
+.footer-bottom a { color: var(--slate-500); }
+.footer-bottom a:hover { color: #fff; }
+.powered-by { display: flex; align-items: center; gap: var(--space-2); }
+.powered-by span { font-size: var(--text-xs); color: var(--slate-500); }
+
+/* ─── TAXDOME LOGO INLINE ─── */
+/* logo colors set inline in SVG */
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  <span class="dot"></span>
+  Înregistrarea este gratuită — locuri limitate &nbsp;·&nbsp;
+  <a href="#tickets">Rezervă-ți locul acum →</a>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <a href="#" class="header-logo">
+      <!-- TaxDome logo SVG (exact from assets/taxdome-logo.svg) -->
+      <svg width="146" height="40" viewBox="0 0 146 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto;">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M61.1554 13.1725H58.4522L52.7492 26.6275H55.7373L56.9538 23.6313H62.5892L63.8056 26.6275H66.8643L61.1554 13.1725ZM59.7709 16.705L61.5339 21.0359H58.008L59.7709 16.705Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M72.9202 19.8345L68.4688 13.2705H71.8947L74.6919 17.6013L77.5096 13.2705H80.8386L76.3755 19.7962L81.0207 26.6283H77.6036L74.6126 22.05L71.6068 26.6283H68.2778L72.9202 19.8345Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M89.1247 13.2706H83.93V26.6284H89.1247C93.3116 26.6284 96.2057 23.7471 96.2057 19.9495C96.2057 16.152 93.3116 13.2706 89.1247 13.2706ZM93.1408 19.9489C93.1408 22.353 91.5219 23.9763 89.1243 23.9763H86.859V15.9216H89.1243C91.5219 15.9216 93.1408 17.5449 93.1408 19.9489Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M106.204 13.0411C102.094 13.0411 99.1057 16.1523 99.1057 19.9498C99.1057 23.7857 102.047 26.8585 106.157 26.8585C110.268 26.8585 113.256 23.7857 113.256 19.9498C113.256 16.114 110.315 13.0411 106.204 13.0411ZM106.166 15.7517C108.525 15.7517 110.2 17.6608 110.2 19.95C110.2 22.2774 108.563 24.1571 106.204 24.1571C103.845 24.1571 102.17 22.2774 102.17 19.95C102.17 17.6225 103.807 15.7517 106.166 15.7517Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M116.165 13.2555H119.323L122.826 18.9062L126.325 13.2555H129.483V26.6192H126.572V17.8986L122.826 23.6023H122.749L119.038 17.9693V26.6192H116.165V13.2555Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M133.814 13.2555H143.954V15.8717H136.726V18.5821H143.007V21.2101H136.726V24.0177H143.954V26.6309H133.814V13.2555Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.46013 14.8134H7.27502V14.999V17.0112V17.1968H7.46013H10.2867V24.9186V25.1042H10.4718H12.646H12.8311V24.9186V17.1968H15.6577H15.8428V17.0112V14.999V14.8134H15.6577H7.46013V14.8134Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.8255 14.8134H22.8684C26.0211 14.8134 28.31 16.9758 28.31 19.9573C28.31 22.9388 26.0211 25.1042 22.8684 25.1042H18.8255V14.8134ZM21.37 22.7685H22.8685V22.7627C24.5404 22.7627 25.6628 21.649 25.6628 19.9726C25.6628 18.2962 24.5404 17.1708 22.8685 17.1708H21.37V22.7685Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M26.9989 7.76718C28.1981 7.76718 29.1703 6.7924 29.1703 5.58995C29.1703 4.3875 28.1981 3.41272 26.9989 3.41272C25.7997 3.41272 24.8275 4.3875 24.8275 5.58995C24.8275 6.7924 25.7997 7.76718 26.9989 7.76718Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M45.4481 15.981H41.3934V13.2705H52.4322V15.981H48.3804V26.6283H45.4422L45.4481 15.981Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M33.5041 8.45926L31.7735 7.45757C31.5931 7.9206 31.3456 8.35442 31.039 8.74503L32.7637 9.74377C33.5854 10.2216 34.0922 11.1011 34.0947 12.0535V27.8625C34.0928 28.8151 33.5859 29.6949 32.7637 30.1723L19.11 38.0767C18.286 38.5523 17.2719 38.5523 16.448 38.0767L2.79421 30.1723C1.96751 29.6979 1.45574 28.8176 1.45146 27.8625V12.0535C1.45392 11.1011 1.96072 10.2216 2.78246 9.74377L16.4362 1.83929C17.2602 1.3637 18.2743 1.3637 19.0982 1.83929L22.295 3.68063C22.4799 3.22036 22.7325 2.79039 23.0442 2.40495L19.8504 0.554779C18.569 -0.184926 16.9919 -0.184926 15.7105 0.554779L2.05673 8.45926C0.782462 9.20534 -0.000684916 10.5739 4.49476e-07 12.0535V27.8625C0.00235767 29.3451 0.791501 30.7144 2.07142 31.4568L15.7252 39.3613C17.0069 40.0997 18.5834 40.0997 19.8651 39.3613L33.5188 31.4568C34.7926 30.7103 35.5756 29.3419 35.5755 27.8625V12.0535C35.5726 10.5711 34.7836 9.20206 33.5041 8.45926Z" fill="#2851F5"/>
+</svg>
+      <div class="divider"></div>
+      <span class="event-name">DASR 2026</span>
+    </a>
+    <nav class="header-nav">
+      <a href="#agenda">Agenda</a>
+      <a href="#speakeri">Speakeri</a>
+      <a href="#de-ce">De ce să participi</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#partener" class="btn btn-ghost">Devino partener</a>
+      <a href="#tickets" class="btn btn-primary">Înscrie-te gratuit</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-meta">
+          <span class="badge badge-dark">22 Octombrie 2026</span>
+          <span class="badge badge-dark">Terra Events, București</span>
+        </div>
+        <h1>Cel mai important summit pentru viitorul digital al profesiei contabile</h1>
+        <p class="hero-sub">Digital Accounting Summit Romania reunește liderii, antreprenorii și instituțiile-cheie care construiesc contabilitatea digitală a României.</p>
+        <div class="hero-actions">
+          <a href="#tickets" class="btn btn-primary btn-xl">Înscrie-te gratuit →</a>
+          <a href="#agenda" class="btn btn-ghost btn-xl" style="color:#fff;border-color:rgba(255,255,255,.2);">Vezi agenda</a>
+        </div>
+        <div class="hero-location">
+          
+          Terra Events · București · Acces liber pe bază de înregistrare
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-label">Ediția a III-a · Summit</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">300<span style="font-size:20px;color:var(--slate-400);">+</span></div>
+            <div class="stat-label">Participanți</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">20<span style="font-size:20px;color:var(--slate-400);">+</span></div>
+            <div class="stat-label">Speakeri</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Sesiuni tematice</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Zi intensivă</div>
+          </div>
+        </div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-date">
+          Terra Events, Str. Exemplu, București
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="container" style="display:flex;align-items:center;gap:0;overflow:hidden;">
+    <span class="ticker-label">PARTENERI</span>
+    <div class="ticker-wrap" style="flex:1;overflow:hidden;">
+      <div class="ticker-track">
+        <span class="ticker-item">TaxDome</span>
+        <span class="ticker-item">CECCAR</span>
+        <span class="ticker-item">CAFR</span>
+        <span class="ticker-item">Ernst & Young</span>
+        <span class="ticker-item">Deloitte</span>
+        <span class="ticker-item">PwC</span>
+        <span class="ticker-item">KPMG</span>
+        <span class="ticker-item">Sage</span>
+        <span class="ticker-item">QuickBooks</span>
+        <span class="ticker-item">TaxDome</span>
+        <span class="ticker-item">CECCAR</span>
+        <span class="ticker-item">CAFR</span>
+        <span class="ticker-item">Ernst & Young</span>
+        <span class="ticker-item">Deloitte</span>
+        <span class="ticker-item">PwC</span>
+        <span class="ticker-item">KPMG</span>
+        <span class="ticker-item">Sage</span>
+        <span class="ticker-item">QuickBooks</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<section class="section section-alt" id="agenda">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Ediția a III-a · Agenda 2026</div>
+      <h2>Explorați Digital Accounting Summit</h2>
+      <p>Șase direcții care definesc firma contabilă a viitorului. Fiecare cu speakeri, sesiuni aplicate și instrumente pe care le poți folosi de luni dimineață.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_c033f1e0147f48f79e536ef9078944fb~mv2.jpg/v1/fill/w_960,h_721,fp_0.43_0.3,q_90,enc_avif,quality_auto/4db8d4_c033f1e0147f48f79e536ef9078944fb~mv2.jpg" alt="Leadership">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">Leadership</span><span class="tag">Strategie</span><span class="tag">Scalare</span></div>
+          <div class="track-title">Leadership & Strategie</div>
+          <div class="track-desc">Direcții și decizii care construiesc firme de contabilitate scalabile și profitabile.</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_923a359122ce47d4a079577e42ae1bf0~mv2.jpg/v1/fill/w_960,h_721,fp_0.86_0.17,q_90,enc_avif,quality_auto/4db8d4_923a359122ce47d4a079577e42ae1bf0~mv2.jpg" alt="AI">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">Automatizare</span><span class="tag">Agenți AI</span><span class="tag">Integrări</span></div>
+          <div class="track-title">Automatizare & AI</div>
+          <div class="track-desc">Procese pe auto-pilot, agenți AI și instrumente care eliberează timpul echipei.</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_1c63a3bcfd9f430398cda73fd0c1d627~mv2.jpg/v1/fill/w_960,h_721,fp_0.96_0.22,q_90,enc_avif,quality_auto/4db8d4_1c63a3bcfd9f430398cda73fd0c1d627~mv2.jpg" alt="Securitate">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">Securitate</span><span class="tag">GDPR</span><span class="tag">Audit</span></div>
+          <div class="track-title">Securitate & Conformitate</div>
+          <div class="track-desc">Protecție invizibilă, conformitate și încrederea clienților în era digitală.</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_4b6933396bbf4d648cba34080ae7476f~mv2.jpg/v1/fill/w_960,h_721,fp_0.44_0.43,q_90,enc_avif,quality_auto/4db8d4_4b6933396bbf4d648cba34080ae7476f~mv2.jpg" alt="MA">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">M&A</span><span class="tag">Exit</span><span class="tag">Equity-sharing</span></div>
+          <div class="track-title">M&A, Exit & Valoare</div>
+          <div class="track-desc">Cum crești valoarea firmei tale și o pregătești pentru vânzare sau consolidare.</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_dcb0ad9a4bea42b4ae4aca1d9b799f66~mv2.jpg/v1/fill/w_960,h_721,fp_0.29_0.19,q_90,enc_avif,quality_auto/4db8d4_dcb0ad9a4bea42b4ae4aca1d9b799f66~mv2.jpg" alt="Marketing">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">Neuroștiință</span><span class="tag">Marketing</span><span class="tag">Branding</span></div>
+          <div class="track-title">Marketing & Vânzări</div>
+          <div class="track-desc">Strategii moderne de vizibilitate, conversie și retenție pentru servicii contabile.</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <img class="track-img" src="https://static.wixstatic.com/media/4db8d4_f0dd7f0cb3a24d1780de129c837694aa~mv2.jpg/v1/fill/w_960,h_721,fp_0.36_0.33,q_90,enc_avif,quality_auto/4db8d4_f0dd7f0cb3a24d1780de129c837694aa~mv2.jpg" alt="Anti-Burnout">
+        <div class="track-body">
+          <div class="track-tags"><span class="tag">Anti-Burnout</span><span class="tag">Cultură</span><span class="tag">Talent</span></div>
+          <div class="track-title">Anti-Burnout & Echipă</div>
+          <div class="track-desc">Sisteme, mindset și cultură care păstrează oamenii și performanța în creștere.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement-section">
+  <div class="container">
+    <div class="statement-grid">
+      <div class="statement-text">
+        <div class="eyebrow eyebrow-dark">Despre eveniment</div>
+        <blockquote>DASR nu este doar un summit — este <em>punctul zero</em> unde liderii contabili rescriu regulile jocului digital.</blockquote>
+        <p>Digital Accounting Summit Romania adună într-o singură zi liderii și antreprenorii contabili care construiesc viitorul digital al industriei. Nu este un eveniment despre teorii, ci despre direcție, tehnologie aplicată și decizii care cresc valoarea reală a firmelor.</p>
+      </div>
+      <div class="statement-visual">
+        <div class="impact-card accent">
+          <div class="v">300+</div>
+          <div class="l">Participanți</div>
+        </div>
+        <div class="impact-card">
+          <div class="v">III</div>
+          <div class="l">Ediție</div>
+        </div>
+        <div class="impact-card">
+          <div class="v">20+</div>
+          <div class="l">Speakeri</div>
+        </div>
+        <div class="impact-card">
+          <div class="v">6</div>
+          <div class="l">Sesiuni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS SCROLL -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Program</div>
+      <h2>Sesiuni selectate</h2>
+      <p>O privire asupra prezentărilor din acest an.</p>
+    </div>
+    <div class="sessions-scroll">
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_c033f1e0147f48f79e536ef9078944fb~mv2.jpg/v1/fill/w_960,h_721,fp_0.43_0.3,q_90,enc_avif,quality_auto/4db8d4_c033f1e0147f48f79e536ef9078944fb~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Firma viitorului</div><div class="session-desc">Leadership, echipă, mentalitate și inovație — noul model de succes.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_923a359122ce47d4a079577e42ae1bf0~mv2.jpg/v1/fill/w_960,h_721,fp_0.86_0.17,q_90,enc_avif,quality_auto/4db8d4_923a359122ce47d4a079577e42ae1bf0~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Neuroștiința deciziilor contabile</div><div class="session-desc">Cum influențează gândirea clientului modul în care livrezi și comunici serviciile.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_4b6933396bbf4d648cba34080ae7476f~mv2.jpg/v1/fill/w_960,h_721,fp_0.44_0.43,q_90,enc_avif,quality_auto/4db8d4_4b6933396bbf4d648cba34080ae7476f~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Scalare, fuziuni și exituri</div><div class="session-desc">Cum construiești o firmă pregătită pentru M&A sau expansiune.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_1c63a3bcfd9f430398cda73fd0c1d627~mv2.jpg/v1/fill/w_960,h_721,fp_0.96_0.22,q_90,enc_avif,quality_auto/4db8d4_1c63a3bcfd9f430398cda73fd0c1d627~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Securitate cibernetică pentru firme</div><div class="session-desc">Între responsabilitate legală și supraviețuire digitală.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_dcb0ad9a4bea42b4ae4aca1d9b799f66~mv2.jpg/v1/fill/w_960,h_721,fp_0.29_0.19,q_90,enc_avif,quality_auto/4db8d4_dcb0ad9a4bea42b4ae4aca1d9b799f66~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Anti-Burnout: sisteme care te eliberează</div><div class="session-desc">Mindset, structură și echilibru pentru contabili în era digitală.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_f0dd7f0cb3a24d1780de129c837694aa~mv2.jpg/v1/fill/w_960,h_721,fp_0.36_0.33,q_90,enc_avif,quality_auto/4db8d4_f0dd7f0cb3a24d1780de129c837694aa~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">România digitală</div><div class="session-desc">Viziunea instituțiilor-cheie pentru transformarea digitală a profesiei contabile.</div></div>
+      </div>
+      <div class="session-card">
+        <img class="session-img" src="https://static.wixstatic.com/media/4db8d4_0615e6458701440bbb8c11ffd136bbd6~mv2.jpg/v1/fit/w_960,h_721,q_90,enc_avif,quality_auto/4db8d4_0615e6458701440bbb8c11ffd136bbd6~mv2.jpg" alt="">
+        <div class="session-body"><div class="session-title">Ce nu mai merge în 2026</div><div class="session-desc">Servicii și tactici care nu mai aduc rezultate — și cu ce le înlocuiești.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section class="section" id="speakeri">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Speakeri</div>
+      <h2>Speakerii noștri</h2>
+      <p>Lideri și experți din industria contabilă care împărtășesc experiențe reale și soluții aplicabile.</p>
+    </div>
+    <div class="speakers-banner">
+      <h3>Anunțăm speakerii în curând</h3>
+      <p>Urmărește-ne pe rețelele sociale pentru a afla primii cine va urca pe scenă la DASR 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ATTEND -->
+<section class="section section-alt" id="de-ce">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">De ce să participi</div>
+      <h2>Patru motive pentru care DASR contează în 2026</h2>
+      <p>Nu vii pentru teorii, ci pentru direcție reală și instrumente pe care le aplici imediat.</p>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-num">1</div>
+        <div>
+          <div class="reason-title">Cum se schimbă deja profesia</div>
+          <div class="reason-desc">Nu vii pentru teorii, ci pentru a înțelege schimbările care deja se întâmplă — și cum să fii în față, nu în urmă.</div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">2</div>
+        <div>
+          <div class="reason-title">Instrumente pe care le folosești de luni</div>
+          <div class="reason-desc">Fiecare sesiune e construită în jurul unor soluții concrete, nu concepte abstracte. Pleci cu un plan de acțiune real.</div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">3</div>
+        <div>
+          <div class="reason-title">Rețeaua care contează</div>
+          <div class="reason-desc">300+ lideri și antreprenori contabili într-o singură sală. Conversațiile din pauze valorează cât o sesiune întreagă.</div>
+        </div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">4</div>
+        <div>
+          <div class="reason-title">Perspectiva instituțională</div>
+          <div class="reason-desc">Viziunea instituțiilor-cheie — CECCAR, CAFR — pentru transformarea digitală a profesiei contabile din România.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Public țintă</div>
+      <h2>Cine vine la DASR</h2>
+      <p>Evenimentul este construit pentru profesioniști care iau decizii și vor să rămână relevanți.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon" style="font-size:18px;">🏢</div>
+        <div class="audience-title">Proprietari de firme</div>
+        <div class="audience-desc">Administratori și asociați care conduc firme de contabilitate</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">👤</div>
+        <div class="audience-title">Contabili seniori</div>
+        <div class="audience-desc">Experți contabili și auditori cu experiență de management</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">💻</div>
+        <div class="audience-title">Consultanți tech</div>
+        <div class="audience-desc">Specialiști în digitalizare și automatizare pentru servicii financiare</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🏛</div>
+        <div class="audience-title">Reprezentanți instituționali</div>
+        <div class="audience-desc">Membri CECCAR, CAFR și alte organizații profesionale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section class="section section-alt" id="tickets">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Acces</div>
+      <h2>Bilete</h2>
+      <p>Alege varianta de participare potrivită pentru tine.</p>
+    </div>
+    <div class="tickets-grid">
+      <div class="ticket-card">
+        <div class="ticket-badge"><span class="badge badge-blue">Online</span></div>
+        <div class="ticket-name">Streaming pass</div>
+        <div class="ticket-price">Gratuit <span>/ înregistrare</span></div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-features">
+          <div class="ticket-feature"><span class="check">✓</span> Acces live stream toate sesiunile</div>
+          <div class="ticket-feature"><span class="check">✓</span> Materiale digitale post-eveniment</div>
+          <div class="ticket-feature"><span class="check">✓</span> Înregistrări video după eveniment</div>
+        </div>
+        <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Înregistrează-te</a>
+      </div>
+      <div class="ticket-card featured">
+        <div class="ticket-badge"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff;">Recomandat</span></div>
+        <div class="ticket-name">General pass</div>
+        <div class="ticket-price">Gratuit <span>/ înregistrare</span></div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-features">
+          <div class="ticket-feature"><span class="check">✓</span> Acces fizic la toate sesiunile</div>
+          <div class="ticket-feature"><span class="check">✓</span> Networking cu 300+ participanți</div>
+          <div class="ticket-feature"><span class="check">✓</span> Materiale și resurse exclusive</div>
+          <div class="ticket-feature"><span class="check">✓</span> Pauze de cafea și prânz incluse</div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Rezervă loc fizic</a>
+      </div>
+      <div class="ticket-card">
+        <div class="ticket-badge"><span class="badge badge-blue">Firme</span></div>
+        <div class="ticket-name">Corporate pack</div>
+        <div class="ticket-price">La cerere</div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-features">
+          <div class="ticket-feature"><span class="check">✓</span> 5+ locuri fizice pentru echipă</div>
+          <div class="ticket-feature"><span class="check">✓</span> Logo în materialele evenimentului</div>
+          <div class="ticket-feature"><span class="check">✓</span> Sesiune de networking dedicată</div>
+        </div>
+        <a href="#partener" class="btn btn-ghost" style="width:100%;justify-content:center;">Contactează-ne</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER CTA -->
+<section class="section" id="partener">
+  <div class="container">
+    <div class="partner-cta">
+      <div>
+        <div class="eyebrow eyebrow-dark" style="margin-bottom:12px;">Parteneriat</div>
+        <h3>Devino partener la DASR 2026</h3>
+        <p>Vizibilitate în fața a 300+ lideri contabili, branding pe scenă și în materiale, sesiune de networking dedicată.</p>
+      </div>
+      <a href="mailto:parteneriat@dasr.ro" class="btn btn-primary btn-lg">Solicită un pachet</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section class="section-sm section-alt">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:var(--space-8);text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">Parteneri & sponsori</div>
+      <h2 style="margin-top:var(--space-3);">Susținut de liderii industriei</h2>
+    </div>
+    <div class="sponsors-grid">
+      <div class="sponsor-item">
+        <svg width="146" height="40" viewBox="0 0 146 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto;">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M61.1554 13.1725H58.4522L52.7492 26.6275H55.7373L56.9538 23.6313H62.5892L63.8056 26.6275H66.8643L61.1554 13.1725ZM59.7709 16.705L61.5339 21.0359H58.008L59.7709 16.705Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M72.9202 19.8345L68.4688 13.2705H71.8947L74.6919 17.6013L77.5096 13.2705H80.8386L76.3755 19.7962L81.0207 26.6283H77.6036L74.6126 22.05L71.6068 26.6283H68.2778L72.9202 19.8345Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M89.1247 13.2706H83.93V26.6284H89.1247C93.3116 26.6284 96.2057 23.7471 96.2057 19.9495C96.2057 16.152 93.3116 13.2706 89.1247 13.2706ZM93.1408 19.9489C93.1408 22.353 91.5219 23.9763 89.1243 23.9763H86.859V15.9216H89.1243C91.5219 15.9216 93.1408 17.5449 93.1408 19.9489Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M106.204 13.0411C102.094 13.0411 99.1057 16.1523 99.1057 19.9498C99.1057 23.7857 102.047 26.8585 106.157 26.8585C110.268 26.8585 113.256 23.7857 113.256 19.9498C113.256 16.114 110.315 13.0411 106.204 13.0411ZM106.166 15.7517C108.525 15.7517 110.2 17.6608 110.2 19.95C110.2 22.2774 108.563 24.1571 106.204 24.1571C103.845 24.1571 102.17 22.2774 102.17 19.95C102.17 17.6225 103.807 15.7517 106.166 15.7517Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M116.165 13.2555H119.323L122.826 18.9062L126.325 13.2555H129.483V26.6192H126.572V17.8986L122.826 23.6023H122.749L119.038 17.9693V26.6192H116.165V13.2555Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M133.814 13.2555H143.954V15.8717H136.726V18.5821H143.007V21.2101H136.726V24.0177H143.954V26.6309H133.814V13.2555Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.46013 14.8134H7.27502V14.999V17.0112V17.1968H7.46013H10.2867V24.9186V25.1042H10.4718H12.646H12.8311V24.9186V17.1968H15.6577H15.8428V17.0112V14.999V14.8134H15.6577H7.46013V14.8134Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.8255 14.8134H22.8684C26.0211 14.8134 28.31 16.9758 28.31 19.9573C28.31 22.9388 26.0211 25.1042 22.8684 25.1042H18.8255V14.8134ZM21.37 22.7685H22.8685V22.7627C24.5404 22.7627 25.6628 21.649 25.6628 19.9726C25.6628 18.2962 24.5404 17.1708 22.8685 17.1708H21.37V22.7685Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M26.9989 7.76718C28.1981 7.76718 29.1703 6.7924 29.1703 5.58995C29.1703 4.3875 28.1981 3.41272 26.9989 3.41272C25.7997 3.41272 24.8275 4.3875 24.8275 5.58995C24.8275 6.7924 25.7997 7.76718 26.9989 7.76718Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M45.4481 15.981H41.3934V13.2705H52.4322V15.981H48.3804V26.6283H45.4422L45.4481 15.981Z" fill="#000724"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M33.5041 8.45926L31.7735 7.45757C31.5931 7.9206 31.3456 8.35442 31.039 8.74503L32.7637 9.74377C33.5854 10.2216 34.0922 11.1011 34.0947 12.0535V27.8625C34.0928 28.8151 33.5859 29.6949 32.7637 30.1723L19.11 38.0767C18.286 38.5523 17.2719 38.5523 16.448 38.0767L2.79421 30.1723C1.96751 29.6979 1.45574 28.8176 1.45146 27.8625V12.0535C1.45392 11.1011 1.96072 10.2216 2.78246 9.74377L16.4362 1.83929C17.2602 1.3637 18.2743 1.3637 19.0982 1.83929L22.295 3.68063C22.4799 3.22036 22.7325 2.79039 23.0442 2.40495L19.8504 0.554779C18.569 -0.184926 16.9919 -0.184926 15.7105 0.554779L2.05673 8.45926C0.782462 9.20534 -0.000684916 10.5739 4.49476e-07 12.0535V27.8625C0.00235767 29.3451 0.791501 30.7144 2.07142 31.4568L15.7252 39.3613C17.0069 40.0997 18.5834 40.0997 19.8651 39.3613L33.5188 31.4568C34.7926 30.7103 35.5756 29.3419 35.5755 27.8625V12.0535C35.5726 10.5711 34.7836 9.20206 33.5041 8.45926Z" fill="#2851F5"/>
+</svg>
+      </div>
+      <div class="sponsor-item"><span>CECCAR</span></div>
+      <div class="sponsor-item"><span>CAFR</span></div>
+      <div class="sponsor-item"><span>Ernst & Young</span></div>
+      <div class="sponsor-item"><span>Deloitte</span></div>
+      <div class="sponsor-item"><span>PwC România</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container" style="max-width:760px;">
+    <div class="section-header">
+      <div class="eyebrow">Întrebări frecvente</div>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Este participarea cu adevărat gratuită?
+          +
+        </button>
+        <div class="faq-a">Da — accesul la Digital Accounting Summit Romania este complet gratuit pe bază de înregistrare prealabilă. Locurile fizice sunt limitate.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Unde se desfășoară evenimentul?
+          +
+        </button>
+        <div class="faq-a">Evenimentul are loc la Terra Events, București. Adresa exactă va fi comunicată tuturor participanților înregistrați cu 2 săptămâni înainte de eveniment.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Pot participa online dacă nu sunt din București?
+          +
+        </button>
+        <div class="faq-a">Da — toate sesiunile vor fi transmise live prin streaming gratuit. Înregistrează-te și vei primi linkul de acces cu câteva zile înainte.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Voi primi materialele de la sesiuni după eveniment?
+          +
+        </button>
+        <div class="faq-a">Toți participanții înregistrați vor primi acces la înregistrările video și materialele PDF ale sesiunilor în termen de 7 zile de la eveniment.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Cum pot deveni partener sau sponsor?
+          +
+        </button>
+        <div class="faq-a">Trimite-ne un email la parteneriat@dasr.ro sau completează formularul de contact din secțiunea Parteneriat de mai sus. Echipa noastră va reveni cu un pachet personalizat în 48 de ore.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Sunt credite CPD / CPE disponibile pentru participare?
+          +
+        </button>
+        <div class="faq-a">Lucrăm cu CECCAR și CAFR pentru recunoașterea evenimentului în sistemul de formare continuă. Detaliile vor fi confirmate și comunicate înaintea evenimentului.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg width="146" height="40" viewBox="0 0 146 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto;">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M61.1554 13.1725H58.4522L52.7492 26.6275H55.7373L56.9538 23.6313H62.5892L63.8056 26.6275H66.8643L61.1554 13.1725ZM59.7709 16.705L61.5339 21.0359H58.008L59.7709 16.705Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M72.9202 19.8345L68.4688 13.2705H71.8947L74.6919 17.6013L77.5096 13.2705H80.8386L76.3755 19.7962L81.0207 26.6283H77.6036L74.6126 22.05L71.6068 26.6283H68.2778L72.9202 19.8345Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M89.1247 13.2706H83.93V26.6284H89.1247C93.3116 26.6284 96.2057 23.7471 96.2057 19.9495C96.2057 16.152 93.3116 13.2706 89.1247 13.2706ZM93.1408 19.9489C93.1408 22.353 91.5219 23.9763 89.1243 23.9763H86.859V15.9216H89.1243C91.5219 15.9216 93.1408 17.5449 93.1408 19.9489Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M106.204 13.0411C102.094 13.0411 99.1057 16.1523 99.1057 19.9498C99.1057 23.7857 102.047 26.8585 106.157 26.8585C110.268 26.8585 113.256 23.7857 113.256 19.9498C113.256 16.114 110.315 13.0411 106.204 13.0411ZM106.166 15.7517C108.525 15.7517 110.2 17.6608 110.2 19.95C110.2 22.2774 108.563 24.1571 106.204 24.1571C103.845 24.1571 102.17 22.2774 102.17 19.95C102.17 17.6225 103.807 15.7517 106.166 15.7517Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M116.165 13.2555H119.323L122.826 18.9062L126.325 13.2555H129.483V26.6192H126.572V17.8986L122.826 23.6023H122.749L119.038 17.9693V26.6192H116.165V13.2555Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M133.814 13.2555H143.954V15.8717H136.726V18.5821H143.007V21.2101H136.726V24.0177H143.954V26.6309H133.814V13.2555Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.46013 14.8134H7.27502V14.999V17.0112V17.1968H7.46013H10.2867V24.9186V25.1042H10.4718H12.646H12.8311V24.9186V17.1968H15.6577H15.8428V17.0112V14.999V14.8134H15.6577H7.46013V14.8134Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18.8255 14.8134H22.8684C26.0211 14.8134 28.31 16.9758 28.31 19.9573C28.31 22.9388 26.0211 25.1042 22.8684 25.1042H18.8255V14.8134ZM21.37 22.7685H22.8685V22.7627C24.5404 22.7627 25.6628 21.649 25.6628 19.9726C25.6628 18.2962 24.5404 17.1708 22.8685 17.1708H21.37V22.7685Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M26.9989 7.76718C28.1981 7.76718 29.1703 6.7924 29.1703 5.58995C29.1703 4.3875 28.1981 3.41272 26.9989 3.41272C25.7997 3.41272 24.8275 4.3875 24.8275 5.58995C24.8275 6.7924 25.7997 7.76718 26.9989 7.76718Z" fill="#2851F5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M45.4481 15.981H41.3934V13.2705H52.4322V15.981H48.3804V26.6283H45.4422L45.4481 15.981Z" fill="#ffffff"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M33.5041 8.45926L31.7735 7.45757C31.5931 7.9206 31.3456 8.35442 31.039 8.74503L32.7637 9.74377C33.5854 10.2216 34.0922 11.1011 34.0947 12.0535V27.8625C34.0928 28.8151 33.5859 29.6949 32.7637 30.1723L19.11 38.0767C18.286 38.5523 17.2719 38.5523 16.448 38.0767L2.79421 30.1723C1.96751 29.6979 1.45574 28.8176 1.45146 27.8625V12.0535C1.45392 11.1011 1.96072 10.2216 2.78246 9.74377L16.4362 1.83929C17.2602 1.3637 18.2743 1.3637 19.0982 1.83929L22.295 3.68063C22.4799 3.22036 22.7325 2.79039 23.0442 2.40495L19.8504 0.554779C18.569 -0.184926 16.9919 -0.184926 15.7105 0.554779L2.05673 8.45926C0.782462 9.20534 -0.000684916 10.5739 4.49476e-07 12.0535V27.8625C0.00235767 29.3451 0.791501 30.7144 2.07142 31.4568L15.7252 39.3613C17.0069 40.0997 18.5834 40.0997 19.8651 39.3613L33.5188 31.4568C34.7926 30.7103 35.5756 29.3419 35.5755 27.8625V12.0535C35.5726 10.5711 34.7836 9.20206 33.5041 8.45926Z" fill="#2851F5"/>
+</svg>
+        <p>Digital Accounting Summit Romania — evenimentul anual al liderilor contabili care construiesc viitorul digital al industriei.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Eveniment</h4>
+        <ul>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#speakeri">Speakeri</a></li>
+          <li><a href="#tickets">Bilete</a></li>
+          <li><a href="#partener">Parteneriat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informații</h4>
+        <ul>
+          <li><a href="#de-ce">De ce să participi</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Location</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@dasr.ro">contact@dasr.ro</a></li>
+          <li><a href="mailto:parteneriat@dasr.ro">parteneriat@dasr.ro</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Digital Accounting Summit Romania. Toate drepturile rezervate.</span>
+      <div class="powered-by">
+        <span>Powered by</span>
+        <a href="https://taxdome.com" style="color:#EDF1FC;font-weight:600;">TaxDome</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
